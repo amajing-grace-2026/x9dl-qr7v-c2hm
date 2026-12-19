@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tes Gaya Keuangan</title>
+<meta name="description" content="Tes 20 soal untuk tahu kebiasaan uangmu: Perencana Disiplin, Penikmat Hari Ini, Pengejar Peluang, atau Penjaga Aman. Hanya refleksi, bukan saran keuangan.">
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --txt:#1f2937; --mut:#6b7280; --garis:#e5e7eb; --biru:#0d9488; --bg:#ffffff; --kartu:#f9fafb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:var(--bg); line-height:1.6; }
+  header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; font-weight: 600; }
+  h2 { font-size: 18px; margin: 20px 0 8px; font-weight: 600; }
+  h3 { font-size: 17px; margin: 12px 0 4px; }
+  p { margin: 8px 0; }
+  .mut { color: var(--mut); font-size: 14px; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .btn { display:inline-block; border:1px solid var(--garis); background:#fff; color:var(--txt); border-radius:10px; padding:10px 16px; font-size:15px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .btn.utama { background: var(--biru); border-color: var(--biru); color:#fff; font-weight:600; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .masukan { border:1px solid var(--garis); border-radius:10px; padding:9px 12px; font-size:15px; font-family:inherit; width:100%; max-width:220px; }
+  .opsi { display:grid; gap:8px; margin-top:12px; }
+  .opsi button { text-align:left; border:1px solid var(--garis); background:#fff; border-radius:10px; padding:12px 14px; font-size:15px; cursor:pointer; font-family:inherit; color:var(--txt); }
+  .opsi button:hover { border-color: var(--biru); }
+  .opsi button.pilih { border:2px solid var(--biru); background:#f0fdfa; }
+  .progres { height: 8px; background: var(--garis); border-radius: 999px; overflow: hidden; margin: 12px 0; }
+  .progres i { display:block; height:100%; background: var(--biru); width:0; transition: width .2s; }
+  .bar { height: 10px; background: var(--garis); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar i { display:block; height:100%; }
+  .baris { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .nav { display:flex; justify-content:space-between; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .sembunyi { display:none !important; }
+  .tipe-baris { padding: 10px 0; border-bottom: 1px solid var(--garis); }
+  .tipe-baris:last-child { border-bottom: 0; }
+  .tipe-baris .judul { display:flex; justify-content:space-between; gap:8px; font-weight:600; }
+  .tips { margin: 6px 0 0 18px; padding:0; }
+  .tips li { margin: 4px 0; }
+  .analisa { padding: 12px 0; border-bottom: 1px solid var(--garis); }
+  .analisa:last-child { border-bottom: 0; }
+  .lencana { display:inline-block; font-size:12px; border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:middle; color:#fff; }
+  .pilihan { font-size:14px; color:var(--txt); margin:4px 0; }
+  .catatan { font-size:14px; color:var(--txt); background:#fff; border-left:3px solid var(--biru); padding:8px 12px; margin:6px 0 0; border-radius:0 8px 8px 0; }
+  .ringkas { font-size:16px; }
+  .share { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  .btn.wa { background:#25d366; border-color:#25d366; color:#fff; font-weight:600; text-decoration:none; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .track::-webkit-scrollbar { display:none; }
+  .slide { flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .slide img { width:100%; height:auto; display:block; border-radius:12px; }
+  .dots { display:flex; justify-content:center; gap:8px; margin-top:10px; }
+  .dots button { width:10px; height:10px; border-radius:50%; border:0; padding:0; background:#cbd5e1; cursor:pointer; }
+  .dots button.on { background:var(--biru); }
+  footer { border-top: 1px solid var(--garis); margin-top: 32px; padding-top: 16px; padding-bottom: 32px; font-size: 14px; color: var(--mut); }
+  footer a { color: var(--biru); }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--txt); color:#fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tes Gaya Keuangan</h1>
+  <p class="mut">20 soal. Pilih jawaban yang paling sesuai dengan kebiasaanmu yang sebenarnya, bukan yang ingin kamu lakukan.</p>
+</header>
+
+<main>
+  <!-- layar awal -->
+  <section id="mulai" class="kartu">
+    <p>Tes ini melihat <b>kebiasaan kamu dalam mengelola uang</b>. Hasilnya salah satu dari empat tipe: <b>Perencana Disiplin</b>, <b>Penikmat Hari Ini</b>, <b>Pengejar Peluang</b>, atau <b>Penjaga Aman</b>. Setiap jawaban akan dijelaskan, jadi kamu tahu alasannya.</p>
+    <p class="mut">Ini hanya alat refleksi. Hasilnya bukan saran keuangan, bukan saran investasi, dan bukan ajakan membeli produk apa pun. Hasil hanya disimpan di perangkat ini. Tidak ada data yang dikirim ke server.</p>
+    <div class="nav">
+      <button class="btn utama" id="btnMulai">Mulai tes</button>
+    </div>
+    <div class="nav" style="margin-top:8px">
+      <input class="masukan" id="kodeCepat" type="text" autocomplete="off" placeholder="Kode lewati ke hasil">
+      <button class="btn" id="btnKode">Buka hasil</button>
+    </div>
+  </section>
+  <div class="kartu" style="padding:10px"><div class="carousel" id="kar1"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+  <!-- layar soal -->
+  <section id="soal" class="sembunyi">
+    <div class="baris"><span class="mut" id="infoSoal"></span><span class="mut">Pilih satu jawaban</span></div>
+    <div class="progres"><i id="isiProgres"></i></div>
+    <div class="kartu">
+      <p id="teksSoal" style="font-size:17px;font-weight:600;margin:0"></p>
+      <div class="opsi" id="opsi"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">← Sebelumnya</button>
+      <button class="btn utama" id="btnNext" disabled>Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- layar hasil -->
+  <section id="hasil" class="sembunyi">
+    <div class="kartu" style="text-align:center">
+      <div class="mut">Gaya kebiasaan uangmu</div>
+      <div style="font-size:30px;font-weight:700;line-height:1.2" id="namaUtama"></div>
+      <p class="ringkas" id="ringkasUtama"></p>
+      <div class="mut" id="pendampingTeks"></div>
+    </div>
+
+    <h2>Seberapa kuat setiap tipe</h2>
+    <div class="kartu" id="daftarTipe"></div>
+
+    <h2>Tentang tipe kamu</h2>
+    <div class="kartu" id="detailUtama"></div>
+
+    <h2>Analisa jawabanmu</h2>
+    <p class="mut">Setiap jawaban punya penjelasan singkat. Tidak ada jawaban yang salah.</p>
+    <div class="kartu" id="analisa"></div>
+
+    <div class="kartu" style="text-align:center">
+      <b>Ajak teman mencoba tes ini</b>
+      <div class="share">
+        <button class="btn utama" id="btnShare">📤 Bagikan</button>
+        <a class="btn wa" id="btnWa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn" id="btnSalinLink">Salin link</button>
+      </div>
+    </div>
+
+    <div class="kartu" style="padding:10px"><div class="carousel" id="kar2"></div><p class="mut" style="text-align:center;margin:6px 0 0;font-size:13px">Promosi · Amajing Labs</p></div>
+
+    <div class="nav">
+      <button class="btn" id="btnUlang">Ulangi tes</button>
+      <button class="btn" id="btnSalin">Salin hasil</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Dibuat oleh <b>Amajing Labs</b>.</p>
+  <p>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a> ·
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </p>
+  <p>Tes ini hanya refleksi kebiasaan. Bukan saran keuangan atau investasi. Untuk keputusan keuangan, konsultasikan dengan profesional yang berizin.</p>
+</footer>
+<div id="toast" class="sembunyi"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- data tipe ----------
+  // Kode: D = Perencana Disiplin, N = Penikmat Hari Ini, P = Pengejar Peluang, A = Penjaga Aman
+  var TIPE = {
+    D: { nama: 'Perencana Disiplin', warna: '#0d9488',
+      ringkas: 'Kamu suka uang yang tertata. Anggaran, catatan, dan target membuatmu merasa tenang.',
+      ciri: ['Mencatat pengeluaran secara rutin', 'Punya target yang jelas', 'Tidak mudah tergoda belanja impulsif', 'Kadang terlalu kaku dengan anggaran'],
+      kuat: 'Kamu punya fondasi kebiasaan yang kuat untuk menjaga keuangan tetap sehat.',
+      perlu: 'Kadang terlalu ketat sampai lupa menyisihkan ruang untuk kebahagiaan kecil.',
+      tips: ['Sisihkan satu pos kecil untuk hiburan tanpa rasa bersalah.', 'Tinjau catatan keuanganmu sekali sebulan, bukan setiap hari.', 'Pelajari dasar keuangan dari sumber yang kredibel dan berizin.'] },
+    N: { nama: 'Penikmat Hari Ini', warna: '#f97316',
+      ringkas: 'Kamu suka menikmati uang sekarang. Hidup yang terasa dinikmati penting bagimu.',
+      ciri: ['Suka membeli pengalaman dan hal yang menyenangkan', 'Tidak terlalu suka mencatat', 'Spontan saat ada diskon atau ajakan', 'Lebih mudah fokus pada hari ini'],
+      kuat: 'Kamu pandai menikmati hidup dan tidak terlalu menahan diri.',
+      perlu: 'Pengeluaran kecil yang sering bisa menumpuk tanpa terasa. Tabungan bisa tertinggal.',
+      tips: ['Catat pengeluaran selama satu minggu saja, sebagai percobaan.', 'Tunda pembelian yang tidak terencana selama 24 jam.', 'Sisihkan sedikit uang setiap gajian sebelum dipakai.'] },
+    P: { nama: 'Pengejar Peluang', warna: '#7c3aed',
+      ringkas: 'Kamu suka mencari peluang dan hal baru untuk berkembang. Kamu berpikir ke depan dan suka mencoba.',
+      ciri: ['Tertarik pada peluang dan usaha baru', 'Suka belajar hal yang berhubungan dengan uang', 'Berani mencoba, kadang terlalu cepat', 'Suka membandingkan pilihan'],
+      kuat: 'Kamu terbuka pada kesempatan dan mau belajar hal baru.',
+      perlu: 'Peluang yang terlihat menarik bisa membuatmu lupa menilai risiko. Berhati-hati dengan janji hasil cepat.',
+      tips: ['Sebelum mencoba sesuatu, tulis risiko terburuk yang mungkin terjadi.', 'Sisihkan dana darurat sebelum mencoba peluang baru.', 'Waspadai tawaran yang menjanjikan untung besar dengan cepat.'] },
+    A: { nama: 'Penjaga Aman', warna: '#6366f1',
+      ringkas: 'Kamu mengutamakan rasa aman. Kamu ingin uangmu terjaga dan tidak mudah hilang.',
+      ciri: ['Menghindari risiko yang tidak jelas', 'Suka menyimpan uang untuk jaga-jaga', 'Hati-hati dengan orang atau tawaran baru', 'Kadang menunda keputusan keuangan'],
+      kuat: 'Kamu menjaga uang dari keputusan yang gegabah, dan punya rasa aman yang kuat.',
+      perlu: 'Terlalu takut mengambil langkah bisa membuat uangmu kalah oleh kenaikan harga. Keputusan yang ditunda juga bisa merugikan.',
+      tips: ['Pastikan dana darurat cukup untuk beberapa bulan sebelum mencoba hal lain.', 'Pelajari satu hal baru tentang keuangan setiap bulan.', 'Tetapkan tenggat untuk keputusan yang sudah lama kamu tunda.'] }
+  };
+  var URUT_TIPE = ['D', 'N', 'P', 'A'];
+
+  // ---------- 20 soal ----------
+  var SOAL = [
+    ['Saat gajian masuk, kamu biasanya?', [
+      ['Langsung membagi uang ke pos-pos yang sudah direncanakan.', 'D', 'Kamu mengatur uang sebelum dibelanjakan. Itu ciri Perencana Disiplin.'],
+      ['Menikmati dulu, lalu mikir sisanya belakangan.', 'N', 'Kamu suka merasakan hasil kerja sekarang. Itu ciri Penikmat Hari Ini.'],
+      ['Mencari cara supaya uang bisa berkembang.', 'P', 'Kamu melihat uang sebagai alat untuk tumbuh. Itu ciri Pengejar Peluang.'],
+      ['Menyisihkan sebagian untuk tabungan darurat dulu.', 'A', 'Kamu mengutamakan rasa aman. Itu ciri Penjaga Aman.']]],
+    ['Kalau ada diskon besar untuk barang yang kamu suka, kamu?', [
+      ['Membandingkan dengan anggaran dulu sebelum membeli.', 'D', 'Kamu menimbang sebelum membeli. Itu ciri Perencana Disiplin.'],
+      ['Langsung beli, kapan lagi ada diskon begini.', 'N', 'Kamu tidak ingin melewatkan kesenangan. Itu ciri Penikmat Hari Ini.'],
+      ['Mencari tahu apakah itu peluang bagus untuk dijual lagi atau dipakai.', 'P', 'Kamu melihat peluang di balik pembelian. Itu ciri Pengejar Peluang.'],
+      ['Tidak membeli, karena belum tentu perlu.', 'A', 'Kamu menghindari pengeluaran yang tidak jelas. Itu ciri Penjaga Aman.']]],
+    ['Soal mencatat pengeluaran, kamu?', [
+      ['Rutin mencatat setiap hari.', 'D', 'Kamu suka data yang jelas. Itu ciri Perencana Disiplin.'],
+      ['Jarang, dan tidak terlalu peduli detailnya.', 'N', 'Kamu lebih fokus pada menikmati hidup. Itu ciri Penikmat Hari Ini.'],
+      ['Mencatat hal yang berhubungan dengan peluang saja.', 'P', 'Kamu mencatat yang bisa membawa hasil. Itu ciri Pengejar Peluang.'],
+      ['Mencatat untuk berjaga-jaga kalau ada masalah.', 'A', 'Kamu ingin tahu uang kalau-kalau dibutuhkan. Itu ciri Penjaga Aman.']]],
+    ['Saat dana tiba-tiba habis di tengah bulan, kamu?', [
+      ['Mengevaluasi pos mana yang terlalu besar.', 'D', 'Kamu mencari sebab di anggaran. Itu ciri Perencana Disiplin.'],
+      ['Menganggapnya biasa, bulan depan bisa lagi.', 'N', 'Kamu tidak terlalu terpukul oleh hal ini. Itu ciri Penikmat Hari Ini.'],
+      ['Mencari cara tambahan penghasilan.', 'P', 'Kamu mencari peluang untuk menutupi kekurangan. Itu ciri Pengejar Peluang.'],
+      ['Merasa cemas dan mengurangi pengeluaran drastis.', 'A', 'Kamu ingin cepat kembali merasa aman. Itu ciri Penjaga Aman.']]],
+    ['Tentang tabungan, kamu lebih suka?', [
+      ['Target tabungan dengan tanggal dan jumlah yang jelas.', 'D', 'Kamu suka target yang terukur. Itu ciri Perencana Disiplin.'],
+      ['Menabung kalau ada sisa, dan sisanya kadang tidak ada.', 'N', 'Kamu lebih suka menikmati dulu. Itu ciri Penikmat Hari Ini.'],
+      ['Menabung sambil mencari tempat yang bisa membuatnya tumbuh.', 'P', 'Kamu ingin tabunganmu bekerja. Itu ciri Pengejar Peluang.'],
+      ['Menabung dalam bentuk yang mudah diambil saat darurat.', 'A', 'Kamu ingin akses cepat saat butuh. Itu ciri Penjaga Aman.']]],
+    ['Saat ada teman mengajak patungan usaha baru, kamu?', [
+      ['Minta rincian angka dan rencana dulu.', 'D', 'Kamu ingin memastikan semuanya terukur. Itu ciri Perencana Disiplin.'],
+      ['Ikut senang-senang saja, selama tidak mengganggu.', 'N', 'Kamu suka suasana bersama. Itu ciri Penikmat Hari Ini.'],
+      ['Tertarik, lalu mencari tahu peluangnya lebih jauh.', 'P', 'Kamu melihat peluang di sana. Itu ciri Pengejar Peluang.'],
+      ['Menolak dulu, karena belum yakin dengan risikonya.', 'A', 'Kamu berhati-hati dengan risiko. Itu ciri Penjaga Aman.']]],
+    ['Soal belanja online, kamu cenderung?', [
+      ['Membeli sesuai daftar yang sudah dibuat.', 'D', 'Kamu belanja dengan rencana. Itu ciri Perencana Disiplin.'],
+      ['Sering tergoda saat melihat promo.', 'N', 'Kamu mudah tergoda hal yang menyenangkan. Itu ciri Penikmat Hari Ini.'],
+      ['Membandingkan banyak pilihan untuk mencari yang paling menguntungkan.', 'P', 'Kamu mencari nilai terbaik. Itu ciri Pengejar Peluang.'],
+      ['Hanya membeli yang benar-benar dibutuhkan.', 'A', 'Kamu menahan diri dari pengeluaran berlebih. Itu ciri Penjaga Aman.']]],
+    ['Tentang dana darurat, kamu?', [
+      ['Sudah punya dan rutin menambahnya.', 'D', 'Kamu menyiapkan dana sejak awal. Itu ciri Perencana Disiplin.'],
+      ['Belum punya, tapi berencana nanti.', 'N', 'Kamu sering menunda hal yang belum terasa mendesak. Itu ciri Penikmat Hari Ini.'],
+      ['Lebih memilih uang diputar untuk peluang.', 'P', 'Kamu ingin uang bekerja, meski dana darurat tipis. Itu ciri Pengejar Peluang.'],
+      ['Sangat penting, dan sudah cukup untuk beberapa bulan.', 'A', 'Kamu merasa aman dengan cadangan yang cukup. Itu ciri Penjaga Aman.']]],
+    ['Saat harga barang naik, kamu?', [
+      ['Menyesuaikan anggaran dengan rencana yang sudah ada.', 'D', 'Kamu menyesuaikan dengan tenang. Itu ciri Perencana Disiplin.'],
+      ['Kurang peduli, yang penting masih bisa menikmati.', 'N', 'Kamu tidak terlalu memikirkan kenaikan harga. Itu ciri Penikmat Hari Ini.'],
+      ['Mencari peluang dari perubahan itu.', 'P', 'Kamu melihat perubahan sebagai kesempatan. Itu ciri Pengejar Peluang.'],
+      ['Khawatir dan mengurangi pengeluaran.', 'A', 'Kamu cemas terhadap kenaikan biaya. Itu ciri Penjaga Aman.']]],
+    ['Tentang utang atau cicilan, kamu?', [
+      ['Hanya mengambil yang sudah dihitung kemampuannya.', 'D', 'Kamu memastikan cicilan sesuai kemampuan. Itu ciri Perencana Disiplin.'],
+      ['Sering mengambil cicilan untuk hal yang diinginkan.', 'N', 'Kamu lebih mudah membeli sekarang. Itu ciri Penikmat Hari Ini.'],
+      ['Mengambil yang bisa membantu usaha atau peluang.', 'P', 'Kamu melihat utang sebagai alat. Itu ciri Pengejar Peluang.'],
+      ['Sebisa mungkin dihindari.', 'A', 'Kamu tidak nyaman dengan kewajiban yang panjang. Itu ciri Penjaga Aman.']]],
+    ['Kalau mendapat bonus tak terduga, kamu?', [
+      ['Memasukkannya ke tabungan atau target yang sudah ada.', 'D', 'Kamu menambah target dengan rapi. Itu ciri Perencana Disiplin.'],
+      ['Merayakannya dengan sesuatu yang menyenangkan.', 'N', 'Kamu suka merayakan hasil kerja. Itu ciri Penikmat Hari Ini.'],
+      ['Mencoba peluang baru dengan sebagian dana.', 'P', 'Kamu suka menginvestasikan kesempatan. Itu ciri Pengejar Peluang.'],
+      ['Menyimpannya untuk jaga-jaga.', 'A', 'Kamu suka menyimpan untuk rasa aman. Itu ciri Penjaga Aman.']]],
+    ['Tentang belajar soal uang, kamu?', [
+      ['Rutin membaca catatan dan panduan yang jelas.', 'D', 'Kamu belajar dengan sistem. Itu ciri Perencana Disiplin.'],
+      ['Belajar kalau sedang ingin saja.', 'N', 'Kamu belajar santai. Itu ciri Penikmat Hari Ini.'],
+      ['Sangat aktif mencari informasi peluang.', 'P', 'Kamu suka mencari peluang baru. Itu ciri Pengejar Peluang.'],
+      ['Belajar pelan-pelan, dan hanya dari sumber yang kamu percaya.', 'A', 'Kamu berhati-hati dengan sumber. Itu ciri Penjaga Aman.']]],
+    ['Saat liburan, anggaranmu?', [
+      ['Sudah dihitung dari awal.', 'D', 'Kamu merencanakan sebelum berangkat. Itu ciri Perencana Disiplin.'],
+      ['Diatur di tempat, sesuai suasana.', 'N', 'Kamu menikmati tanpa banyak rencana. Itu ciri Penikmat Hari Ini.'],
+      ['Dialokasikan untuk pengalaman yang membawa nilai.', 'P', 'Kamu mencari yang bernilai. Itu ciri Pengejar Peluang.'],
+      ['Dibatasi agar tidak berlebihan.', 'A', 'Kamu menjaga pengeluaran tetap aman. Itu ciri Penjaga Aman.']]],
+    ['Kalau ada kesempatan kerja sampingan, kamu?', [
+      ['Menilai waktu dan hasilnya dulu.', 'D', 'Kamu menimbang kemampuan dan waktu. Itu ciri Perencana Disiplin.'],
+      ['Ambil kalau tidak mengganggu waktu bersenang-senang.', 'N', 'Kamu menjaga keseimbangan hidup. Itu ciri Penikmat Hari Ini.'],
+      ['Langsung tertarik dan mencoba.', 'P', 'Kamu suka peluang baru. Itu ciri Pengejar Peluang.'],
+      ['Ragu, karena takut kehilangan waktu dan tenaga.', 'A', 'Kamu menjaga energi dan rasa aman. Itu ciri Penjaga Aman.']]],
+    ['Dalam keluarga atau pasangan, soal uang kamu?', [
+      ['Membuat anggaran bersama dan memantaunya.', 'D', 'Kamu mengajak semua orang merencanakan. Itu ciri Perencana Disiplin.'],
+      ['Santai, asal semua senang.', 'N', 'Kamu menjaga suasana tetap nyaman. Itu ciri Penikmat Hari Ini.'],
+      ['Mengajak mencari peluang untuk penghasilan tambahan.', 'P', 'Kamu melihat peluang bersama. Itu ciri Pengejar Peluang.'],
+      ['Ingin semua pihak punya cadangan yang cukup.', 'A', 'Kamu mengutamakan rasa aman bersama. Itu ciri Penjaga Aman.']]],
+    ['Tentang masa pensiun atau masa depan, kamu?', [
+      ['Sudah punya rencana dengan angka yang jelas.', 'D', 'Kamu memikirkan masa depan dengan terukur. Itu ciri Perencana Disiplin.'],
+      ['Belum terlalu dipikirkan, nanti saja.', 'N', 'Kamu fokus pada hari ini. Itu ciri Penikmat Hari Ini.'],
+      ['Ingin mencari cara agar masa depan lebih baik.', 'P', 'Kamu berpikir jauh ke depan. Itu ciri Pengejar Peluang.'],
+      ['Sudah menyiapkan dana yang aman untuk masa depan.', 'A', 'Kamu ingin masa depan yang tenang. Itu ciri Penjaga Aman.']]],
+    ['Kalau bisa mengubah satu kebiasaan uang, kamu?', [
+      ['Lebih konsisten menjalankan anggaran.', 'D', 'Kamu ingin lebih disiplin lagi. Itu ciri Perencana Disiplin.'],
+      ['Lebih bisa menahan belanja impulsif.', 'N', 'Kamu ingin lebih terkendali. Itu ciri Penikmat Hari Ini.'],
+      ['Lebih berani mencoba dengan perhitungan risiko.', 'P', 'Kamu ingin lebih berani tapi tetap sadar. Itu ciri Pengejar Peluang.'],
+      ['Lebih percaya diri membuat keputusan keuangan.', 'A', 'Kamu ingin lebih tegas dalam mengambil keputusan. Itu ciri Penjaga Aman.']]],
+    ['Saat ada tawaran yang menjanjikan hasil cepat, kamu?', [
+      ['Menilai dulu apakah sesuai rencana.', 'D', 'Kamu tidak mudah terbawa janji. Itu ciri Perencana Disiplin.'],
+      ['Mungkin tertarik, tapi lupa menilainya.', 'N', 'Kamu mudah tertarik oleh hal yang menyenangkan. Itu ciri Penikmat Hari Ini.'],
+      ['Penasaran dan ingin mencoba.', 'P', 'Kamu suka hasil yang cepat. Itu ciri Pengejar Peluang.'],
+      ['Menolak, karena terlalu bagus untuk jadi kenyataan.', 'A', 'Kamu waspada terhadap risiko. Itu ciri Penjaga Aman.']]],
+    ['Di akhir bulan, kamu merasa?', [
+      ['Puas karena rencana berjalan sesuai target.', 'D', 'Kamu merasa tenang saat rencana terlaksana. Itu ciri Perencana Disiplin.'],
+      ['Senang karena sudah menikmati banyak hal.', 'N', 'Kamu merasa hidup sudah dijalani dengan baik. Itu ciri Penikmat Hari Ini.'],
+      ['Bersemangat untuk mencari kesempatan baru.', 'P', 'Kamu melihat bulan berikutnya sebagai peluang. Itu ciri Pengejar Peluang.'],
+      ['Lega karena tidak ada yang terlalu berisiko.', 'A', 'Kamu merasa aman karena terjaga. Itu ciri Penjaga Aman.']]],
+    ['Kalau ada teman menawarkan barang bekas dengan harga murah, kamu?', [
+      ['Cek kondisi dan bandingkan harganya dulu.', 'D', 'Kamu menimbang sebelum membeli. Itu ciri Perencana Disiplin.'],
+      ['Langsung beli kalau kelihatan menyenangkan.', 'N', 'Kamu suka menikmati kesempatan sekarang. Itu ciri Penikmat Hari Ini.'],
+      ['Lihat apakah bisa dijual lagi dengan untung.', 'P', 'Kamu melihat peluang nilai. Itu ciri Pengejar Peluang.'],
+      ['Tolak, karena belum tentu aman.', 'A', 'Kamu berhati-hati dengan risiko. Itu ciri Penjaga Aman.']]]
+  ];
+  var KODE_CEPAT = 'LANGSUNG';
+  var SIMPAN = 'tesGayaKeuangan.v1';
+  var NAMA_LABEL = ['a', 'b', 'c', 'd'];
+
+  // ---------- util ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function tampil(id, ya) { $(id).classList.toggle('sembunyi', !ya); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.remove('sembunyi'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add('sembunyi'); }, 2200); }
+  function simpanJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ambilJSON(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+
+  function pilihanUrut(n) {
+    var o = SOAL[n][1], r = n % 4;
+    return o.slice(r).concat(o.slice(0, r));
+  }
+
+  // ---------- keadaan ----------
+  var jawab = new Array(SOAL.length).fill(null), i = 0;
+
+  function hitung() {
+    var skor = { D: 0, N: 0, P: 0, A: 0 };
+    jawab.forEach(function (k) { if (k) skor[k]++; });
+    var persen = {};
+    URUT_TIPE.forEach(function (k) { persen[k] = Math.round(skor[k] / SOAL.length * 100); });
+    var urut = URUT_TIPE.slice().sort(function (a, b) { return skor[b] - skor[a] || URUT_TIPE.indexOf(a) - URUT_TIPE.indexOf(b); });
+    var teratas = skor[urut[0]];
+    var seri = urut.filter(function (k) { return skor[k] === teratas; });
+    return { skor: skor, persen: persen, urut: urut, seri: seri };
+  }
+
+  // ---------- layar soal ----------
+  function tampilSoal() {
+    var s = SOAL[i];
+    $('infoSoal').textContent = 'Soal ' + (i + 1) + ' dari ' + SOAL.length;
+    $('isiProgres').style.width = ((i + (jawab[i] == null ? 0 : 1)) / SOAL.length * 100) + '%';
+    $('teksSoal').textContent = s[0];
+    var box = $('opsi'); box.innerHTML = '';
+    pilihanUrut(i).forEach(function (pl, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = NAMA_LABEL[k] + ') ' + pl[0];
+      if (jawab[i] === pl[1]) b.className = 'pilih';
+      b.onclick = function () { jawab[i] = pl[1]; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); };
+      box.appendChild(b);
+    });
+    $('btnPrev').disabled = i === 0;
+    $('btnNext').disabled = jawab[i] == null;
+    $('btnNext').textContent = i === SOAL.length - 1 ? 'Lihat hasil' : 'Berikutnya →';
+  }
+
+  function mulai(lanjut) {
+    if (!lanjut) { jawab = new Array(SOAL.length).fill(null); i = 0; }
+    tampil('mulai', false); tampil('hasil', false); tampil('soal', true);
+    tampilSoal();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnMulai').onclick = function () { mulai(false); };
+  $('btnPrev').onclick = function () { if (i > 0) { i--; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); } };
+  $('btnNext').onclick = function () {
+    if (jawab[i] == null) return;
+    if (i < SOAL.length - 1) { i++; simpanJSON(SIMPAN, { jawab: jawab, i: i }); tampilSoal(); window.scrollTo(0, 0); }
+    else tampilHasil();
+  };
+
+  $('btnKode').onclick = function () {
+    if ($('kodeCepat').value.trim().toUpperCase() !== KODE_CEPAT) return toast('Kode tidak dikenal.');
+    jawab = SOAL.map(function () { return URUT_TIPE[Math.floor(Math.random() * 4)]; });
+    i = SOAL.length - 1;
+    simpanJSON(SIMPAN, { jawab: jawab, i: i });
+    tampilHasil();
+  };
+
+  // ---------- analisa per jawaban ----------
+  function tulisPenjelasan(n) {
+    var k = jawab[n];
+    return SOAL[n][1].filter(function (x) { return x[1] === k; })[0];
+  }
+
+  function tampilAnalisa() {
+    var html = '';
+    SOAL.forEach(function (s, n) {
+      var pl = tulisPenjelasan(n);
+      if (!pl) return;
+      var t = TIPE[pl[1]];
+      html += '<div class="analisa"><b>Soal ' + (n + 1) + '</b>' +
+        '<span class="lencana" style="background:' + t.warna + '">' + esc(t.nama) + '</span>' +
+        '<p class="mut" style="margin:6px 0 0">' + esc(s[0]) + '</p>' +
+        '<p class="pilihan">Kamu memilih: <b>' + esc(pl[0]) + '</b></p>' +
+        '<div class="catatan">' + esc(pl[2]) + '</div></div>';
+    });
+    $('analisa').innerHTML = html;
+  }
+
+  // ---------- layar hasil ----------
+  function tampilHasil() {
+    var h = hitung();
+    simpanJSON(SIMPAN + '.hasil', { skor: h.skor, waktu: Date.now() });
+    tampil('soal', false); tampil('hasil', true);
+
+    var utama = TIPE[h.urut[0]];
+    if (h.seri.length > 1) {
+      $('namaUtama').textContent = h.seri.map(function (k) { return TIPE[k].nama; }).join(' & ');
+      $('ringkasUtama').textContent = 'Kebiasaan uangmu seimbang. Kamu punya ciri dari beberapa tipe sekaligus, dan jawaban di bawah menunjukkan bagian mana yang paling kuat.';
+      $('pendampingTeks').textContent = '';
+    } else {
+      $('namaUtama').textContent = utama.nama;
+      $('ringkasUtama').textContent = utama.ringkas;
+      var kedua = h.urut[1];
+      $('pendampingTeks').textContent = h.skor[kedua] > 0 && h.skor[kedua] !== h.skor[h.urut[0]]
+        ? 'Tipe pendamping: ' + TIPE[kedua].nama + ' (' + h.persen[kedua] + '%)'
+        : '';
+    }
+
+    var daftar = '';
+    URUT_TIPE.forEach(function (k) {
+      var t = TIPE[k];
+      daftar += '<div class="tipe-baris"><div class="judul"><span>' + t.nama + '</span><span>' + h.skor[k] + ' dari ' + SOAL.length + ' jawaban · ' + h.persen[k] + '%</span></div>' +
+        '<div class="bar"><i style="width:' + h.persen[k] + '%;background:' + t.warna + '"></i></div></div>';
+    });
+    $('daftarTipe').innerHTML = daftar;
+
+    var tampilkan = h.seri.length > 1 ? h.seri : [h.urut[0]];
+    $('detailUtama').innerHTML = tampilkan.map(function (k) {
+      var t = TIPE[k];
+      return '<h3 style="color:' + t.warna + '">' + t.nama + '</h3>' +
+        '<p><b>Ciri-ciri:</b></p><ul class="tips">' + t.ciri.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        '<p><b>Kekuatanmu:</b> ' + esc(t.kuat) + '</p>' +
+        '<p><b>Yang perlu diperhatikan:</b> ' + esc(t.perlu) + '</p>' +
+        '<p><b>Tips praktis:</b></p><ul class="tips">' + t.tips.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }).join('<hr style="border:0;border-top:1px solid var(--garis);margin:12px 0">');
+
+    tampilAnalisa();
+    window.scrollTo(0, 0);
+  }
+
+  $('btnUlang').onclick = function () { if (confirm('Mulai tes dari awal? Jawaban sebelumnya akan dihapus.')) { localStorage.removeItem(SIMPAN); localStorage.removeItem(SIMPAN + '.hasil'); mulai(false); } };
+  $('btnSalin').onclick = function () {
+    var h = hitung();
+    var teks = 'Tes Gaya Keuangan: ' + h.seri.map(function (k) { return TIPE[k].nama; }).join(' & ') + '\n' +
+      URUT_TIPE.map(function (k) { return TIPE[k].nama + ': ' + h.persen[k] + '%'; }).join('\n');
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Hasil disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  };
+
+  var tersimpan = ambilJSON(SIMPAN);
+  if (tersimpan && tersimpan.jawab) {
+    jawab = tersimpan.jawab; i = Math.min(tersimpan.i || 0, SOAL.length - 1);
+    if (jawab.every(function (x) { return x != null; }) && ambilJSON(SIMPAN + '.hasil')) { tampilHasil(); }
+    else if (jawab.some(function (x) { return x != null; })) { mulai(true); }
+  }
+
+  // ---------- banner berganti (carousel) ----------
+  var GH = 'https://amajing-grace-2026.github.io/';
+  var SLIDES = [
+    { gambar: 'ads/a.jpg', url: GH + 'Gamebalap/', nama: 'Neon Rush' },
+    { gambar: 'ads/b.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/c.jpg', url: GH + 'ti35-1ipi-t3en/', nama: 'Toko Komputer' },
+    { gambar: 'ads/d.jpg', url: GH + 'wm9d-83sq-y1cx/', nama: 'Amajing Defender' },
+    { gambar: 'ads/e.jpg', url: GH + '5gcx-64k1-i1w1/', nama: 'Ojek Hujan' },
+    { gambar: 'ads/f.jpg', url: GH + 'dunia-awal/', nama: 'Dunia Awal' },
+    { gambar: 'ads/g.jpg', url: GH + 'ul8v-ddod-vdh3/', nama: 'Warung Kopi Naik Kelas' },
+    { gambar: 'ads/h.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/i.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/j.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal' },
+    { gambar: 'ads/k.jpg', url: GH + '5bip-xdq3-ghj1/', nama: 'Amajing Portal (semua game)' }
+  ];
+  var JEDA_MS = 3000;
+  function buatCarousel(el) {
+    var track = document.createElement('div'); track.className = 'track';
+    var dots = document.createElement('div'); dots.className = 'dots';
+    SLIDES.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'slide'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', s.nama);
+      var img = document.createElement('img'); img.src = s.gambar; img.alt = s.nama;
+      a.appendChild(img); track.appendChild(a);
+    });
+    SLIDES.forEach(function (s, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Banner ' + (k + 1) + ': ' + s.nama);
+      b.onclick = function () { pindah(k, false); jeda(); };
+      dots.appendChild(b);
+    });
+    el.appendChild(track); el.appendChild(dots);
+    var idx = 0, timer = null;
+    function lebar() { return track.clientWidth || 1; }
+    function tandai() { Array.prototype.forEach.call(dots.children, function (b, j) { b.classList.toggle('on', j === idx); }); }
+    function pindah(k, instan) {
+      idx = k;
+      track.scrollTo({ left: k * lebar(), behavior: instan ? 'auto' : 'smooth' });
+      tandai();
+    }
+    function nyalakan() {
+      timer = setInterval(function () {
+        var next = (idx + 1) % SLIDES.length;
+        pindah(next, next === 0);
+      }, JEDA_MS);
+    }
+    function jeda() { clearInterval(timer); nyalakan(); }
+    track.addEventListener('scroll', function () {
+      var k = Math.round(track.scrollLeft / lebar());
+      if (k !== idx && k >= 0 && k < SLIDES.length) { idx = k; tandai(); }
+    }, { passive: true });
+    track.addEventListener('pointerdown', jeda, { passive: true });
+    tandai(); nyalakan();
+  }
+  buatCarousel($('kar1'));
+  buatCarousel($('kar2'));
+
+  // ---------- bagikan ----------
+  var URL_SITUS = location.href.split('#')[0];
+  var TEKS_SHARE = 'Coba "Tes Gaya Keuangan" — 20 soal, tahu kebiasaan uangmu: Perencana Disiplin, Penikmat Hari Ini, Pengejar Peluang, atau Penjaga Aman. Coba juga yuk!';
+  function bagikan() {
+    if (navigator.share) {
+      navigator.share({ title: 'Tes Gaya Keuangan', text: TEKS_SHARE, url: URL_SITUS }).catch(function () {});
+    } else {
+      salinLink();
+    }
+  }
+  function salinLink() {
+    var teks = TEKS_SHARE + ' ' + URL_SITUS;
+    if (navigator.clipboard) navigator.clipboard.writeText(teks).then(function () { toast('Link dan teks disalin.'); }, function () { toast('Gagal menyalin.'); });
+    else toast('Browser tidak mendukung salin.');
+  }
+  $('btnShare').onclick = bagikan;
+  $('btnSalinLink').onclick = salinLink;
+  $('btnWa').href = 'https://wa.me/?text=' + encodeURIComponent(TEKS_SHARE + ' ' + URL_SITUS);
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
