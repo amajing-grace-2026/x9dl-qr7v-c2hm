@@ -1,6 +1,6 @@
 // Service worker Tes Gaya Keuangan — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis.
-const CACHE = 'tes-gaya-keuangan-v1';
+const CACHE = 'tes-gaya-keuangan-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
