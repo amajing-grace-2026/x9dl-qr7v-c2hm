@@ -1,6 +1,6 @@
 // Service worker Tes Gaya Keuangan — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis.
-const CACHE = 'tes-gaya-keuangan-v3';
+const CACHE = 'tes-gaya-keuangan-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if (req.url.split('?')[0].endsWith('.mp4')) return; // video banner langsung dari jaringan (Safari perlu Range)
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
     fetch(req).then(res => {
